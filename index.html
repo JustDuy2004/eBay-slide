@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xem Slide eBay - Localhost</title>
+    <style>
+        /* Reset CSS cơ bản */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            overflow: hidden; /* Chống cuộn trang ngoài */
+        }
+
+        /* Container chứa Slide */
+        .slide-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh; /* Full chiều cao màn hình */
+        }
+
+        /* Header đơn giản */
+        .header {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        /* Nút tải về */
+        .btn-download {
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn-download:hover {
+            background-color: #0056b3;
+        }
+
+        /* Khung hiển thị PDF */
+        iframe {
+            flex-grow: 1; /* Tự động lấp đầy phần còn lại */
+            border: none;
+            width: 100%;
+        }
+
+        /* Thông báo nếu trình duyệt không hỗ trợ */
+        .fallback {
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <header class="header">
+            <h1>Thuyết trình: eBay</h1>
+            <a href="eBay.pdf" download class="btn-download">Tải về PDF</a>
+        </header>
+
+        <iframe src="eBay.pdf#toolbar=1" type="application/pdf">
+            <div class="fallback">
+                <p>Trình duyệt của bạn không hỗ trợ xem PDF trực tiếp.</p>
+                <a href="eBay.pdf">Nhấn vào đây để tải và xem file.</a>
+            </div>
+        </iframe>
+    </div>
+
+</body>
+</html>
